@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">الورديات برو</string>
+    <string name="chan_alarm_id">wardiyati_pro_alarms_v4</string>
+    <string name="chan_alarm_name">منبهات الورديات والبريك</string>
+    <string name="chan_prayer_id">wardiyati_pro_prayer_v4</string>
+    <string name="chan_prayer_name">الأذان والصلاة على النبي</string>
+    <string name="chan_service_id">wardiyati_pro_service_v4</string>
+    <string name="chan_service_name">خدمة متابعة الورديات والمنبهات</string>
+</resources>

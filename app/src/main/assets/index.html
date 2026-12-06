@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>الورديات برو — متابعة الورديات والبريك والأذان والصلاة على النبي</title>
+  <style>
+    :root {
+      --bg-0: #050b14;
+      --bg-1: #091322;
+      --surface: rgba(13, 24, 42, 0.86);
+      --surface-2: rgba(20, 35, 60, 0.92);
+      --surface-hover: rgba(28, 48, 80, 0.95);
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --gold: #f59e0b;
+      --gold-bright: #fbbf24;
+      --gold-dim: rgba(245, 158, 11, 0.14);
+      --coral: #f97316;
+      --lavender: #818cf8;
+      --sky: #38bdf8;
+      --sky-dim: rgba(56, 189, 248, 0.14);
+      --danger: #ef4444;
+      --danger-dim: rgba(239, 68, 68, 0.16);
+      --text: #f8fafc;
+      --text-sub: #cbd5e1;
+      --muted: #8899b0;
+      --line: rgba(148, 163, 184, 0.14);
+      --line-strong: rgba(148, 163, 184, 0.26);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.14), transparent 42%),
+        radial-gradient(circle at 90% 8%, rgba(56, 189, 248, 0.11), transparent 40%),
+        linear-gradient(180deg, #060d18 0%, #050a12 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px 14px 104px 14px;
+    }
+
+    /* Top Header & Live Status */
+    .hero-header {
+      background: linear-gradient(135deg, rgba(15, 29, 50, 0.95) 0%, rgba(9, 19, 34, 0.95) 100%);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: -30px;
+      top: -30px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mini-dial {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #0f4c5c, #072733);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+
+    .brand-title {
+      font-size: 1.18rem;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pro-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      color: var(--gold-bright);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .live-clock {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--emerald-bright);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .live-date {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .stop-btn {
+      background: var(--danger-dim);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .stop-btn:active {
+      transform: scale(0.96);
+      background: rgba(239, 68, 68, 0.28);
+    }
+
+    /* Quick Next Event Strip */
+    .status-strip {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .strip-box {
+      background: rgba(6, 13, 24, 0.55);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+    }
+
+    .strip-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .strip-val {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .strip-val.gold { color: var(--gold-bright); }
+    .strip-val.sky { color: var(--sky); }
+
+    /* Segmented Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      background: rgba(9, 17, 30, 0.85);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 9px 4px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn .tab-ico {
+      font-size: 0.98rem;
+      line-height: 1;
+    }
+
+    .tab-btn.active {
+      background: var(--emerald-dim);
+      color: var(--emerald-bright);
+      border-color: rgba(16, 185, 129, 0.42);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.12);
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      flex-shrink: 0;
+    }
+    .dot.gold { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+    .dot.sky { background: var(--sky); box-shadow: 0 0 10px var(--sky); }
+    .dot.lav { background: var(--lavender); box-shadow: 0 0 10px var(--lavender); }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .field-box {
+      background: rgba(6, 12, 22, 0.55);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 11px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="time"],
+    select {
+      width: 100%;
+      background: var(--bg-1);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input[type="time"]:focus,
+    select:focus {
+      border-color: var(--emerald);
+    }
+
+    /* Toggle Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 12px;
+      background: rgba(6, 12, 22, 0.55);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+    }
+
+    .switch-text strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .switch-text span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #1e293b;
+      border: 1px solid var(--line-strong);
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      inset-inline-start: 3px;
+      bottom: 3px;
+      background-color: #e2e8f0;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--emerald);
+      border-color: var(--emerald-bright);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(-20px);
+      background-color: #042817;
+    }
+
+    /* Buttons */
+    .primary-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--emerald-bright) 0%, var(--emerald) 100%);
+      color: #032414;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 900;
+      font-size: 0.94rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.24);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.985);
+      filter: brightness(0.95);
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .test-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+      border-radius: 13px;
+      padding: 11px 12px;
+      font-weight: 800;
+      font-size: 0.83rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .test-btn:active {
+      transform: scale(0.97);
+      background: var(--surface-hover);
+      border-color: var(--sky);
+    }
+
+    /* Prayer Times List */
+    .prayer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .prayer-tile {
+      background: rgba(6, 12, 22, 0.62);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .prayer-tile.isha-tile {
+      grid-column: 1 / -1;
+    }
+
+    .prayer-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-sub);
+    }
+
+    .prayer-time {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Permissions Rows */
+    .perm-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 4px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .perm-row:last-child {
+      border-bottom: none;
+    }
+
+    .badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .badge-ok {
+      background: rgba(16, 185, 129, 0.18);
+      color: var(--emerald-bright);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .badge-warn {
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--gold-bright);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .hint {
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .hint code {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 1px 6px;
+      border-radius: 6px;
+      color: var(--sky);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 99;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="hero-header">
+      <div class="hero-top">
+        <div class="brand-block">
+          <div class="mini-dial" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="12.5" stroke="#34d399" stroke-width="3.2" stroke-dasharray="6.2 3.2"/>
+              <path d="M18 10.5V18L23 21" stroke="#fbf7e8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="18" cy="18" r="2.2" fill="#fbbf24"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">
+              <span>الورديات برو</span>
+              <span class="pro-pill">PRO</span>
+            </div>
+            <div class="live-clock" id="liveClock">--:--:--</div>
+            <div class="live-date" id="liveDate"></div>
+          </div>
+        </div>
+        <button class="stop-btn" onclick="stopAlertNow()">
+          <span>⏹</span>
+          <span>إيقاف التنبيه</span>
+        </button>
+      </div>
+
+      <div class="status-strip">
+        <div class="strip-box">
+          <div class="strip-label">الوردية القادمة</div>
+          <div class="strip-val gold" id="nextShiftSummary">--:--</div>
+        </div>
+        <div class="strip-box">
+          <div class="strip-label">البريك القادم</div>
+          <div class="strip-val sky" id="nextBreakSummary">--:--</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" aria-label="أقسام التطبيق">
+      <button class="tab-btn active" data-tab="shiftsTab" onclick="switchTab('shiftsTab', this)">
+        <span class="tab-ico">⏱️</span>
+        <span>الورديات</span>
+      </button>
+      <button class="tab-btn" data-tab="prayerTab" onclick="switchTab('prayerTab', this)">
+        <span class="tab-ico">🕌</span>
+        <span>الأذان</span>
+      </button>
+      <button class="tab-btn" data-tab="salawatTab" onclick="switchTab('salawatTab', this)">
+        <span class="tab-ico">📿</span>
+        <span>الصلاة ﷺ</span>
+      </button>
+      <button class="tab-btn" data-tab="permsTab" onclick="switchTab('permsTab', this)">
+        <span class="tab-ico">🛡️</span>
+        <span>الأذونات</span>
+      </button>
+    </nav>
+
+    <!-- 1. SHIFTS & BREAK -->
+    <section id="shiftsTab" class="tab-pane active">
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title"><span class="dot"></span>جدولة الوردية والبريك</h3>
+        </div>
+        <div class="grid2">
+          <div class="field-box">
+            <label for="shiftTime">بداية الوردية</label>
+            <input type="time" id="shiftTime" value="08:00" onchange="updateNextSummaries()" />
+          </div>
+          <div class="field-box">
+            <label for="breakTime">موعد البريك</label>
+            <input type="time" id="breakTime" value="12:00" onchange="updateNextSummaries()" />
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:11px;">
+          <div class="field-box">
+            <label for="shiftMode">وضع تنبيه الوردية</label>
+            <select id="shiftMode">
+              <option value="both">رنين + اهتزاز</option>
+              <option value="sound">رنين فقط</option>
+              <option value="vibrate">اهتزاز فقط</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label for="breakMode">وضع تنبيه البريك</label>
+            <select id="breakMode">
+              <option value="both">نغمة بريك + اهتزاز</option>
+              <option value="sound">نغمة بريك فقط</option>
+              <option value="vibrate">اهتزاز فقط</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="primary-btn" onclick="saveAllSettings()">حفظ وتفعيل الجدولة</button>
+        <div class="hint">يمنع النظام تداخل أي نغمتين أو تنبيهين؛ عند وصول أي تنبيه جديد يتم إنهاء السابق فوراً وتشغيل التنبيه الحالي فقط بحد أقصى دقيقتين.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title"><span class="dot sky"></span>اختبار سريع بدون تداخل</h3>
+        </div>
+        <div class="test-grid">
+          <button class="test-btn" onclick="triggerTest('موعد الوردية', 'shift', document.getElementById('shiftMode').value)">
+            <span>🔔</span><span>اختبار الوردية</span>
+          </button>
+          <button class="test-btn" onclick="triggerTest('موعد البريك', 'break', document.getElementById('breakMode').value)">
+            <span>☕</span><span>اختبار البريك</span>
+          </button>
+          <button class="test-btn" onclick="triggerTest('أذان الفرض', 'adhan', 'sound')">
+            <span>🕌</span><span>اختبار الأذان</span>
+          </button>
+          <button class="test-btn" onclick="triggerTest('اللهم صلّ وسلم على نبينا محمد ﷺ', 'salawat', 'sound')">
+            <span>✨</span><span>اختبار الصلاة ﷺ</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ADHAN (5 OBLIGATORY PRAYERS ONLY) -->
+    <section id="prayerTab" class="tab-pane">
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title"><span class="dot gold"></span>مواقيت الفروض الخمسة</h3>
+        </div>
+
+        <div class="switch-row">
+          <div class="switch-text">
+            <strong>تفعيل أذان الفروض الخمسة</strong>
+            <span>تنبيه تلقائي للفروض الخمسة فقط (بدون الشروق)</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="adhanEnabled" checked onchange="saveAllSettings()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="field-box">
+          <label for="cityIndex">المدينة</label>
+          <select id="cityIndex" onchange="renderPrayersPreview(); saveAllSettings();">
+            <option value="0">القاهرة</option>
+            <option value="1">الجيزة</option>
+            <option value="2">الإسكندرية</option>
+            <option value="3">بورسعيد</option>
+            <option value="4">السويس</option>
+            <option value="5">الإسماعيلية</option>
+            <option value="6">دمياط</option>
+            <option value="7">المنصورة</option>
+            <option value="8">طنطا</option>
+            <option value="9">الزقازيق</option>
+            <option value="10">بنها</option>
+            <option value="11">الفيوم</option>
+            <option value="12">بني سويف</option>
+            <option value="13">المنيا</option>
+            <option value="14">أسيوط</option>
+            <option value="15">سوهاج</option>
+            <option value="16">قنا</option>
+            <option value="17">الأقصر</option>
+            <option value="18">أسوان</option>
+            <option value="19">الغردقة</option>
+            <option value="20">شرم الشيخ</option>
+            <option value="21">مرسى مطروح</option>
+          </select>
+        </div>
+
+        <div id="prayersList" class="prayer-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. SALAWAT -->
+    <section id="salawatTab" class="tab-pane">
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title"><span class="dot lav"></span>الصلاة على النبي ﷺ</h3>
+        </div>
+
+        <div class="switch-row">
+          <div class="switch-text">
+            <strong>تفعيل تذكير الصلاة على النبي ﷺ</strong>
+            <span>تذكير دوري منتظم بدون تداخل مع التنبيهات الأخرى</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="salawatEnabled" checked onchange="saveAllSettings()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="grid2">
+          <div class="field-box">
+            <label for="salawatRate">التكرار كل ساعة</label>
+            <select id="salawatRate" onchange="saveAllSettings()">
+              <option value="1">مرة كل ساعة</option>
+              <option value="2">مرتان كل ساعة</option>
+              <option value="4">4 مرات كل ساعة</option>
+              <option value="6">6 مرات كل ساعة</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label for="salawatPeriod">الفترة الزمنية</label>
+            <select id="salawatPeriod" onchange="saveAllSettings()">
+              <option value="allDay">طوال اليوم</option>
+              <option value="dhuhrIsha">من الظهر إلى العشاء</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="hint">يستخدم الملف الصوتي <code>salawat.mp3</code> من مجلد <code>res/raw</code> دون تداخل مع الأذان أو منبه الوردية والبريك.</div>
+      </div>
+    </section>
+
+    <!-- 4. PERMISSIONS -->
+    <section id="permsTab" class="tab-pane">
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title"><span class="dot"></span>الأذونات وحالة النظام</h3>
+        </div>
+        <div class="perm-row">
+          <span>إذن الإشعارات (Notifications)</span>
+          <span id="pNotif" class="badge badge-warn">جاري الفحص</span>
+        </div>
+        <div class="perm-row">
+          <span>المنبهات الدقيقة (Exact Alarm)</span>
+          <span id="pExact" class="badge badge-warn">جاري الفحص</span>
+        </div>
+        <div class="perm-row">
+          <span>إعفاء تحسين البطارية</span>
+          <span id="pBatt" class="badge badge-warn">جاري الفحص</span>
+        </div>
+        <button class="primary-btn" onclick="requestPermissionsNow()">طلب ومنح الأذونات الآن</button>
+        <div class="hint">يتم طلب الأذونات تلقائياً عند التشغيل ويمكنك إعادة فتح شاشة الأذونات في أي وقت من هنا.</div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toastBox" class="toast"></div>
+
+  <script>
+    const KEY_CFG = "wardiyati_pro_v4_cfg";
+    const CITIES = [
+      ["القاهرة", 30.0444, 31.2357], ["الجيزة", 30.0131, 31.2089], ["الإسكندرية", 31.2001, 29.9187],
+      ["بورسعيد", 31.2653, 32.3019], ["السويس", 29.9668, 32.5498], ["الإسماعيلية", 30.5965, 32.2715],
+      ["دمياط", 31.4165, 31.8133], ["المنصورة", 31.0409, 31.3785], ["طنطا", 30.7865, 31.0004],
+      ["الزقازيق", 30.5877, 31.5020], ["بنها", 30.4660, 31.1848], ["الفيوم", 29.3084, 30.8428],
+      ["بني سويف", 29.0661, 31.0994], ["المنيا", 28.1099, 30.7503], ["أسيوط", 27.1783, 31.1859],
+      ["سوهاج", 26.5591, 31.6948], ["قنا", 26.1551, 32.7160], ["الأقصر", 25.6872, 32.6396],
+      ["أسوان", 24.0889, 32.8998], ["الغردقة", 27.2579, 33.8116], ["شرم الشيخ", 27.9158, 34.3300],
+      ["مرسى مطروح", 31.3543, 27.2373]
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById("toastBox");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    function tickClock() {
+      const d = new Date();
+      document.getElementById("liveClock").textContent = d.toLocaleTimeString("ar-EG", {
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+      document.getElementById("liveDate").textContent = d.toLocaleDateString("ar-EG", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      });
+    }
+    setInterval(tickClock, 1000);
+    tickClock();
+
+    function formatCountdown(hhmm) {
+      if (!hhmm || !hhmm.includes(":")) return "--:--";
+      const [hS, mS] = hhmm.split(":");
+      const h = parseInt(hS, 10) || 0;
+      const m = parseInt(mS, 10) || 0;
+      const now = new Date();
+      const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0, 0);
+      if (target.getTime() <= now.getTime()) target.setDate(target.getDate() + 1);
+      const diffMin = Math.max(0, Math.round((target.getTime() - now.getTime()) / 60000));
+      const rh = Math.floor(diffMin / 60);
+      const rm = diffMin % 60;
+      const remTxt = rh > 0 ? `بعد ${rh}س ${rm}د` : `بعد ${rm}د`;
+      return `${hhmm} (${remTxt})`;
+    }
+
+    function updateNextSummaries() {
+      const sVal = document.getElementById("shiftTime").value;
+      const bVal = document.getElementById("breakTime").value;
+      document.getElementById("nextShiftSummary").textContent = formatCountdown(sVal);
+      document.getElementById("nextBreakSummary").textContent = formatCountdown(bVal);
+    }
+    setInterval(updateNextSummaries, 30000);
+
+    // Solar calculation for the 5 obligatory prayers only (Fajr, Dhuhr, Asr, Maghrib, Isha)
+    const d2r = Math.PI / 180, r2d = 180 / Math.PI;
+    const sD = x => Math.sin(x * d2r), cD = x => Math.cos(x * d2r), tD = x => Math.tan(x * d2r);
+    const fA = x => x - 360 * Math.floor(x / 360), fH = x => x - 24 * Math.floor(x / 24);
+    function sunEq(jd) {
+      const d = jd - 2451545.0;
+      const g = fA(357.529 + 0.98560028 * d);
+      const q = fA(280.459 + 0.98564736 * d);
+      const L = fA(q + 1.915 * sD(g) + 0.020 * sD(2 * g));
+      const e = 23.439 - 0.00000036 * d;
+      const ra = Math.atan2(cD(e) * sD(L), cD(L)) * r2d / 15.0;
+      return { decl: Math.asin(sD(e) * sD(L)) * r2d, eqt: q / 15.0 - fH(ra) };
+    }
+    function calcFivePrayers(dateObj, lat, lng) {
+      const y = dateObj.getFullYear(), m = dateObj.getMonth() + 1, day = dateObj.getDate();
+      const tz = -dateObj.getTimezoneOffset() / 60.0;
+      const y2 = m <= 2 ? y - 1 : y, m2 = m <= 2 ? m + 12 : m;
+      const A = Math.floor(y2 / 100), B = 2 - A + Math.floor(A / 4);
+      const jd = Math.floor(365.25 * (y2 + 4716)) + Math.floor(30.6001 * (m2 + 1)) + day + B - 1524.5 - lng / 360.0;
+      const mid = t => fH(12.0 - sunEq(jd + t / 24.0).eqt);
+      const ang = (a, t, ccw) => {
+        const dec = sunEq(jd + t / 24.0).decl;
+        const v = Math.max(-1, Math.min(1, (-sD(a) - sD(dec) * sD(lat)) / (cD(dec) * cD(lat))));
+        const span = Math.acos(v) * r2d / 15.0;
+        return mid(t) + (ccw ? -span : span);
+      };
+      const asr = t => {
+        const dec = sunEq(jd + t / 24.0).decl;
+        const acot = Math.atan(1.0 / (1.0 + tD(Math.abs(lat - dec)))) * r2d;
+        return ang(-acot, t, false);
+      };
+      const fmt = h => {
+        const tot = ((Math.round((h + tz - lng / 15.0) * 60)) % 1440 + 1440) % 1440;
+        const hh = String(Math.floor(tot / 60)).padStart(2, "0");
+        const mm = String(tot % 60).padStart(2, "0");
+        return `${hh}:${mm}`;
+      };
+      return [
+        ["الفجر", fmt(ang(19.5, 5.0, true))],
+        ["الظهر", fmt(mid(12.0))],
+        ["العصر", fmt(asr(13.0))],
+        ["المغرب", fmt(ang(0.833, 18.0, false))],
+        ["العشاء", fmt(ang(17.5, 18.0, false))]
+      ];
+    }
+
+    function renderPrayersPreview() {
+      const idx = parseInt(document.getElementById("cityIndex").value, 10) || 0;
+      const c = CITIES[idx] || CITIES[0];
+      const list = calcFivePrayers(new Date(), c[1], c[2]);
+      document.getElementById("prayersList").innerHTML = list.map(
+        ([name, tm], i) => `<div class="prayer-tile ${i === 4 ? "isha-tile" : ""}"><span class="prayer-name">${name}</span><strong class="prayer-time">${tm}</strong></div>`
+      ).join("");
+    }
+
+    function nextWall(hhmm) {
+      const [hS, mS] = (hhmm || "08:00").split(":");
+      const h = parseInt(hS, 10) || 0, mi = parseInt(mS, 10) || 0;
+      const now = new Date();
+      const t = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, mi, 0, 0);
+      if (t.getTime() <= now.getTime() + 1000) t.setDate(t.getDate() + 1);
+      return { y: t.getFullYear(), mo: t.getMonth(), day: t.getDate(), h: t.getHours(), mi: t.getMinutes(), sec: 0, ms: 0 };
+    }
+
+    function saveAllSettings() {
+      const cfg = {
+        shiftTime: document.getElementById("shiftTime").value,
+        breakTime: document.getElementById("breakTime").value,
+        shiftMode: document.getElementById("shiftMode").value,
+        breakMode: document.getElementById("breakMode").value,
+        adhan: document.getElementById("adhanEnabled").checked,
+        salawat: document.getElementById("salawatEnabled").checked,
+        cityIndex: parseInt(document.getElementById("cityIndex").value, 10) || 0,
+        salawatRate: parseInt(document.getElementById("salawatRate").value, 10) || 1,
+        salawatPeriod: document.getElementById("salawatPeriod").value
+      };
+      localStorage.setItem(KEY_CFG, JSON.stringify(cfg));
+      updateNextSummaries();
+
+      const events = [
+        { id: "shift_main", title: "موعد الوردية", kind: "shift", mode: cfg.shiftMode, repeatMs: 86400000, wall: nextWall(cfg.shiftTime) },
+        { id: "break_main", title: "موعد البريك", kind: "break", mode: cfg.breakMode, repeatMs: 86400000, wall: nextWall(cfg.breakTime) }
+      ];
+
+      if (window.WardiyatiNative) {
+        try {
+          window.WardiyatiNative.syncNativeConfig(JSON.stringify({
+            master: true,
+            adhan: cfg.adhan,
+            prePrayer: false,
+            salawat: cfg.salawat,
+            cityIndex: cfg.cityIndex,
+            salawatRate: cfg.salawatRate,
+            salawatPeriod: cfg.salawatPeriod
+          }));
+          window.WardiyatiNative.scheduleEvents(JSON.stringify(events));
+        } catch (e) {}
+      }
+      showToast("تم حفظ الإعدادات وتحديث الجدولة");
+    }
+
+    function triggerTest(title, kind, mode) {
+      if (window.WardiyatiNative && window.WardiyatiNative.showTypedAlert) {
+        window.WardiyatiNative.showTypedAlert(title, kind, mode);
+        showToast("تم تشغيل الاختبار");
+      }
+    }
+
+    function stopAlertNow() {
+      if (window.WardiyatiNative && window.WardiyatiNative.stopAlert) {
+        window.WardiyatiNative.stopAlert();
+        showToast("تم إيقاف التنبيه");
+      }
+    }
+
+    function requestPermissionsNow() {
+      if (window.WardiyatiNative && window.WardiyatiNative.openAlarmSettings) {
+        window.WardiyatiNative.openAlarmSettings();
+      }
+    }
+
+    window.onNativeStatus = function(st) {
+      if (!st) return;
+      const setB = (id, ok) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = ok ? "ممنوح" : "مطلوب";
+        el.className = "badge " + (ok ? "badge-ok" : "badge-warn");
+      };
+      setB("pNotif", !!st.notifications);
+      setB("pExact", !!st.exactAlarms);
+      setB("pBatt", !!st.batteryExempt);
+    };
+
+    (function init() {
+      try {
+        const raw = localStorage.getItem(KEY_CFG);
+        if (raw) {
+          const c = JSON.parse(raw);
+          if (c.shiftTime) document.getElementById("shiftTime").value = c.shiftTime;
+          if (c.breakTime) document.getElementById("breakTime").value = c.breakTime;
+          if (c.shiftMode) document.getElementById("shiftMode").value = c.shiftMode;
+          if (c.breakMode) document.getElementById("breakMode").value = c.breakMode;
+          if (typeof c.adhan === "boolean") document.getElementById("adhanEnabled").checked = c.adhan;
+          if (typeof c.salawat === "boolean") document.getElementById("salawatEnabled").checked = c.salawat;
+          if (typeof c.cityIndex === "number") document.getElementById("cityIndex").value = String(c.cityIndex);
+          if (c.salawatRate) document.getElementById("salawatRate").value = String(c.salawatRate);
+          if (c.salawatPeriod) document.getElementById("salawatPeriod").value = c.salawatPeriod;
+        }
+      } catch (e) {}
+      updateNextSummaries();
+      renderPrayersPreview();
+      if (window.WardiyatiNative && window.WardiyatiNative.onAppReady) {
+        window.WardiyatiNative.onAppReady();
+      }
+    })();
+  </script>
+</body>
+</html>
